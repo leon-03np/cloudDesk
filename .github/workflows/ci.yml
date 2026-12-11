@@ -1,0 +1,17 @@
+name: cloudDesk CI
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v4
+      - name: show project files
+        run: ls -la
+      - name: check README
+        run: test -f README.md
