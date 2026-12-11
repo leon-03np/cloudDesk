@@ -17,3 +17,5 @@ jobs:
         run: test -f README.md
       - name: Check python syntax
         run: python -m py_compile app.py
+      - name: Build Docker image
+        run: docker build -t clouddesk .
