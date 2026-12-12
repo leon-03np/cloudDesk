@@ -8,17 +8,28 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+
     steps:
-      - name: checkout code
+      - name: Checkout code
         uses: actions/checkout@v4
-      - name: show project files
-        run: ls -la
-      - name: check README
-        run: test -f README.md
-      - name: Check python syntax
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run automated tests
+        run: pytest -v
+
+      - name: Check Python syntax
         run: python -m py_compile app.py
+
       - name: Build Docker image
         run: docker build -t clouddesk .
+
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
 
