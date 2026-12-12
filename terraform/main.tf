@@ -1,0 +1,18 @@
+terraform {
+  required_version = ">= 1.0"
+}
+
+output "project_name" {
+  value = var.project_name
+}
+output "environment" {
+  value = var.environment
+}
+
+
+resource "terraform_data" "project" {
+  input = {
+    project_name = var.project_name
+    environment  = var.environment
+  }
+}
