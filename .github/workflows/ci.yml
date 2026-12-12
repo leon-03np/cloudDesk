@@ -19,3 +19,11 @@ jobs:
         run: python -m py_compile app.py
       - name: Build Docker image
         run: docker build -t clouddesk .
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform Initialize
+        run: terraform -chdir=terraform init -backend=false
+
+      - name: Terraform Validate
+        run: terraform -chdir=terraform validate
