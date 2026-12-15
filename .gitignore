@@ -4,3 +4,10 @@
 *.tfstate.*
 *.tfvars
 crash.log
+
+# Python cache and virtual environment
+__pycache__/
+*.py[cod]
+.pytest_cache/
+venv/
+.env
